@@ -51,7 +51,7 @@ class ServerListViewController: UITableViewController {
             var msg:String = String(errors.count)+" errors were encountered while fetching server list: "
             for e in errors {
                 msg += "\n--------------------\n"
-                msg += String(stringInterpolationSegment: e)
+                msg += String(describing: e)
             }
             raxutils.alert(title: "Warning", message: msg, vc: self, onDismiss: nil)
         }

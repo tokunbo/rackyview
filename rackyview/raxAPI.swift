@@ -88,16 +88,16 @@ class raxAPI {
         }
         if (resp == nil || err != nil) {
             if (err == nil) {
-                return String(stringInterpolationSegment: resp)
+                return String(describing: resp)
             } else {
-                return String(stringInterpolationSegment: err)
+                return String(describing: err)
             }
         }
         setcookie = (resp as? HTTPURLResponse)?.allHeaderFields["Set-Cookie"] as? String!
         if setcookie == nil {
             return "Not Set-Cookie in responseHeaders"
         }
-        let respURL = String(stringInterpolationSegment: resp?.url)
+        let respURL = String(describing: resp?.url)
         if respURL.range(of: "/cloud/") != nil {
             GlobalState.instance.sessionid = raxutils.substringUsingRegex(regexPattern: "sessionid=(\\S+);", sourceString: setcookie)
             return "OK"
@@ -106,7 +106,7 @@ class raxAPI {
         } else if respURL.range(of: "/home") != nil {
             return "Routed to deadend(Sometimes that happens, just try again): " + respURL
         }
-        return String(stringInterpolationSegment: resp)
+        return String(describing: resp)
     }
     
     class func _getSessionidWith2FAcode(code:String, myDelegate:URLSessionDelegate) {
