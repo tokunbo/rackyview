@@ -38,7 +38,7 @@ class CreateTicketViewController:UIViewController,UITextViewDelegate {
         ticketMessageBody = self.view.viewWithTag(3) as! UITextView
         ticketMessageBody.delegate = self
         self.view.addGestureRecognizer( UITapGestureRecognizer(target: self, action: #selector(CreateTicketViewController.dismissKeyboard)))
-        NotificationCenter.default.addObserver(self, selector: #selector(CreateTicketViewController.keyboardAppearanceEvent), name: NSNotification.Name.UIKeyboardWillChangeFrame, object: nil)
+        NotificationCenter.default.addObserver(self, selector: #selector(CreateTicketViewController.keyboardAppearanceEvent), name: UIResponder.keyboardWillChangeFrameNotification, object: nil)
         self.navigationItem.leftBarButtonItem?.tintColor = UIColor.white
         self.navigationController?.navigationBar.barTintColor = UIColor(red: 0.0, green: 0.0, blue: 0.2, alpha: 100.0)
     }
@@ -161,6 +161,6 @@ class CreateTicketViewController:UIViewController,UITextViewDelegate {
     }
     
     @IBAction func keyboardAppearanceEvent(notification:NSNotification) {
-        keyboardCGRect = (notification.userInfo?[UIKeyboardFrameBeginUserInfoKey] as? NSValue)?.cgRectValue
+        keyboardCGRect = (notification.userInfo?[UIResponder.keyboardFrameBeginUserInfoKey] as? NSValue)?.cgRectValue
     }
 }

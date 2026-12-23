@@ -13,7 +13,7 @@ class LoginViewController: UIViewController,URLSessionTaskDelegate {
         super.viewWillAppear(animated)
         let userdata:NSData! = raxutils.getUserdata()
         if(userdata != nil) {
-            GlobalState.instance.userdata = NSKeyedUnarchiver.unarchiveObject(with: userdata as Data) as! NSMutableDictionary!
+            GlobalState.instance.userdata = NSKeyedUnarchiver.unarchiveObject(with: userdata as Data) as? NSMutableDictionary
             GlobalState.instance.sessionid = (GlobalState.instance.userdata["customSettings"] as! NSMutableDictionary)["sessionid"] as! NSString as String
             GlobalState.instance.csrftoken = (GlobalState.instance.userdata["customSettings"] as! NSMutableDictionary)["csrftoken"] as! NSString as String
         }
@@ -214,7 +214,7 @@ class LoginViewController: UIViewController,URLSessionTaskDelegate {
     
     func urlSession(_ session: URLSession, task: URLSessionTask, willPerformHTTPRedirection response: HTTPURLResponse, newRequest request: URLRequest, completionHandler: @escaping (URLRequest?) -> Void) {
         // The original request was redirected to somewhere else.
-        let setcookie:String! = response.allHeaderFields["Set-Cookie"] as? String!
+        let setcookie:String! = response.allHeaderFields["Set-Cookie"] as? String
         if setcookie == nil {
             raxutils.setUIBusy(v: nil, isBusy: false)
             raxutils.alert(title: "Auth Error", message: "Something went wrong. I see no cookies in the response headers", vc: self, onDismiss: nil)

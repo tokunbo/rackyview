@@ -60,14 +60,14 @@ class NewTicketCommentViewController: UIViewController {
         self.navigationItem.leftBarButtonItem?.tintColor = UIColor.white
         self.navigationController?.navigationBar.barTintColor = UIColor(red: 0.0, green: 0.2, blue: 0.3, alpha: 100.0)
         self.navigationController?.navigationBar.isTranslucent = false
-        NotificationCenter.default.addObserver(self, selector: #selector(NewTicketCommentViewController.keyboardAppearanceEvent), name: NSNotification.Name.UIKeyboardDidShow, object: self.view.window)
-        NotificationCenter.default.addObserver(self, selector: #selector(NewTicketCommentViewController.keyboardAppearanceEvent), name: NSNotification.Name.UIKeyboardDidHide, object: self.view.window)
+        NotificationCenter.default.addObserver(self, selector: #selector(NewTicketCommentViewController.keyboardAppearanceEvent), name: UIResponder.keyboardDidShowNotification, object: self.view.window)
+        NotificationCenter.default.addObserver(self, selector: #selector(NewTicketCommentViewController.keyboardAppearanceEvent), name: UIResponder.keyboardDidHideNotification, object: self.view.window)
         self.view.addGestureRecognizer( UITapGestureRecognizer(target: self, action: #selector(NewTicketCommentViewController.dismissKeyboard)))
         self.textview = self.view.viewWithTag(2) as! UITextView
     }
     
     @IBAction func keyboardAppearanceEvent(notification:NSNotification) {
-        let keyboardSize:CGRect! = (notification.userInfo?[UIKeyboardFrameBeginUserInfoKey] as? NSValue)?.cgRectValue
+        let keyboardSize:CGRect! = (notification.userInfo?[UIResponder.keyboardFrameBeginUserInfoKey] as? NSValue)?.cgRectValue
         if(textview.isFirstResponder && contentInsets == nil) {
             contentInsets = textview.contentInset
             scrollInsets = textview.scrollIndicatorInsets

@@ -27,7 +27,7 @@ class ProcessListViewController: UITableViewController {
         self.refreshControl = UIRefreshControl()
         self.refreshControl?.backgroundColor = UIColor.black
         self.refreshControl?.tintColor = UIColor.white
-        self.refreshControl?.addTarget(self, action: #selector(ProcessListViewController.refresh), for: UIControlEvents.valueChanged)
+        self.refreshControl?.addTarget(self, action: #selector(ProcessListViewController.refresh), for: UIControl.Event.valueChanged)
     }
     
     override func viewDidAppear(_ animated: Bool) {
@@ -100,7 +100,7 @@ class ProcessListViewController: UITableViewController {
     override func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         let cell:UITableViewCell = self.tableView.dequeueReusableCell(withIdentifier: "ProcessListTableCell")!
         let process:NSDictionary = processes[indexPath.row] as! NSDictionary
-        (cell.viewWithTag(1) as! UILabel).text = process["state_name"] as! String!
+        (cell.viewWithTag(1) as! UILabel).text = process["state_name"] as? String
         (cell.viewWithTag(2) as! UILabel).text = "PID "+(process["pid"] as! NSNumber).stringValue
         (cell.viewWithTag(3) as! UILabel).text = "RAM "
         if process["memory_resident"] == nil {
@@ -119,8 +119,8 @@ class ProcessListViewController: UITableViewController {
     override func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         let process:NSDictionary = processes[indexPath.row] as! NSDictionary
         tableView.cellForRow(at: indexPath)?.isSelected = false
-        tableView.reloadRows(at: [indexPath], with: UITableViewRowAnimation.fade)
-        raxutils.confirmDialog(title: (process["state_name"] as! String!)+"\n\nCopy this info to clipboard?",
+        tableView.reloadRows(at: [indexPath], with: UITableView.RowAnimation.fade)
+        raxutils.confirmDialog(title: (process["state_name"] as? String)+"\n\nCopy this info to clipboard?",
             message: String(describing: process), vc: self,
             cancelAction:{ (action:UIAlertAction!) -> Void in
                 return

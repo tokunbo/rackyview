@@ -42,7 +42,7 @@ class EntityListViewController: UITableViewController {
         self.refreshControl = UIRefreshControl()
         self.refreshControl?.backgroundColor = UIColor.black
         self.refreshControl?.tintColor = UIColor.white
-        self.refreshControl?.addTarget(self, action: #selector(EntityListViewController.refresh), for: UIControlEvents.valueChanged)
+        self.refreshControl?.addTarget(self, action: #selector(EntityListViewController.refresh), for: UIControl.Event.valueChanged)
     }
     
     override func viewDidAppear(_ animated: Bool) {
@@ -117,16 +117,16 @@ class EntityListViewController: UITableViewController {
             favAction = "add"
             bgColor = UIColor.blue
         }
-        let toggleFavorite = UITableViewRowAction(style: UITableViewRowActionStyle.normal, title: myTitle, handler:{(action,indexrow) in
+        let toggleFavorite = UITableViewRowAction(style: UITableViewRowAction.Style.normal, title: myTitle, handler:{(action,indexrow) in
             raxutils.updateEntityFavorites(entity: entity, action: favAction)
             self.tableView.setEditing(false, animated: true)
-            self.tableView.reloadRows(at: [indexPath], with: UITableViewRowAnimation.fade)
+            self.tableView.reloadRows(at: [indexPath], with: UITableView.RowAnimation.fade)
         })
-        let showAgentInfo = UITableViewRowAction(style: UITableViewRowActionStyle.normal, title: "Agent\nInfo", handler:{(action,indexrow) in
+        let showAgentInfo = UITableViewRowAction(style: UITableViewRowAction.Style.normal, title: "Agent\nInfo", handler:{(action,indexrow) in
             self.tableView.setEditing(false, animated: true)
             let agentinfoview = UIStoryboard(name:"Main",bundle:nil).instantiateViewController(withIdentifier: "AgentInfoViewController") as! AgentInfoViewController
-            agentinfoview.entityid = entity["entity_id"] as! String!
-            agentinfoview.title = entity["entity_label"] as! String!
+            agentinfoview.entityid = entity["entity_id"] as? String
+            agentinfoview.title = entity["entity_label"] as? String
             self.present(UINavigationController(rootViewController: agentinfoview), animated: true, completion: nil)
         })
         showAgentInfo.backgroundColor = UIColor.purple
@@ -135,7 +135,7 @@ class EntityListViewController: UITableViewController {
     }
     
     override func tableView(_ tableView: UITableView, didEndDisplaying cell: UITableViewCell, forRowAt indexPath: IndexPath) {
-        let uiimageview:UIImageView! = cell.viewWithTag(99) as! UIImageView!
+        let uiimageview:UIImageView! = cell.viewWithTag(99) as? UIImageView
         if uiimageview != nil {
             uiimageview.removeFromSuperview()
         }
@@ -254,7 +254,7 @@ class EntityListViewController: UITableViewController {
             OperationQueue.main.addOperation {
                 navbar.isTranslucent = true
                 navctrl.view.addSubview(uiview)
-                navctrl.view.bringSubview(toFront: uiview)
+                navctrl.view.bringSubviewToFront( uiview)
             }
             self.view.isUserInteractionEnabled = false
             raxutils.navbarGlow(navbar: navbar, myColor: UIColor.white)
