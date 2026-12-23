@@ -39,7 +39,7 @@ class AlarmChangelogListViewController: UITableViewController {
         self.refreshControl = UIRefreshControl()
         self.refreshControl?.backgroundColor = UIColor.black
         self.refreshControl?.tintColor = UIColor.white
-        self.refreshControl?.addTarget(self, action: #selector(AlarmChangelogListViewController.refresh), for: UIControlEvents.valueChanged)
+        self.refreshControl?.addTarget(self, action: #selector(AlarmChangelogListViewController.refresh), for: UIControl.Event.valueChanged)
     }
 
     override func viewDidAppear(_ animated: Bool) {
@@ -105,7 +105,7 @@ class AlarmChangelogListViewController: UITableViewController {
      override func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         let changelog:NSDictionary = changelogs[indexPath.row] as! NSDictionary
         tableView.cellForRow(at: indexPath)?.isSelected = false
-        tableView.reloadRows(at: [indexPath], with: UITableViewRowAnimation.fade)
+        tableView.reloadRows(at: [indexPath], with: UITableView.RowAnimation.fade)
         raxutils.confirmDialog(title: "Changelog Details\n\nCopy this info to clipboard?",
             message: String(describing: changelog), vc: self,
             cancelAction:{ (action:UIAlertAction!) -> Void in

@@ -41,7 +41,7 @@ class AlarmListViewController: UITableViewController {
         self.refreshControl = UIRefreshControl()
         self.refreshControl?.backgroundColor = UIColor.black
         self.refreshControl?.tintColor = UIColor.white
-        self.refreshControl?.addTarget(self, action: #selector(AlarmListViewController.refresh), for: UIControlEvents.valueChanged)
+        self.refreshControl?.addTarget(self, action: #selector(AlarmListViewController.refresh), for: UIControl.Event.valueChanged)
     }
     
     override func viewDidAppear(_ animated: Bool) {
@@ -72,7 +72,7 @@ class AlarmListViewController: UITableViewController {
         let cell = (self.view as! UITableView).dequeueReusableCell(withIdentifier: "AlarmListTableCell")!
         let alarm:NSDictionary = alarms[indexPath.row] as! NSDictionary
         let alarmstate:String = (alarm["state"] as! String).lowercased()
-        let alarmmessage:String! = alarm["status"] as! String!
+        let alarmmessage:String! = alarm["status"] as? String
         var shortcodestate:String = "GONE"
         (cell.viewWithTag(1) as! UIImageView).image = raxutils.createImageFromColor(myColor: UIColor.blue)
         
@@ -126,12 +126,12 @@ class AlarmListViewController: UITableViewController {
             favAction = "add"
             bgColor = UIColor.blue
         }
-        let toggleFavorite = UITableViewRowAction(style: UITableViewRowActionStyle.normal, title: myTitle, handler:{(action,indexrow) in
+        let toggleFavorite = UITableViewRowAction(style: UITableViewRowAction.Style.normal, title: myTitle, handler:{(action,indexrow) in
             raxutils.updateAlarmFavorites(alarm: alarm, action: favAction)
             self.tableView.setEditing(false, animated: true)
-            self.tableView.reloadRows(at: [indexPath], with: UITableViewRowAnimation.fade)
+            self.tableView.reloadRows(at: [indexPath], with: UITableView.RowAnimation.fade)
         })
-        let showAlarmHistory = UITableViewRowAction(style: UITableViewRowActionStyle.normal, title: "Change\nLogs", handler:{(action,indexrow) in
+        let showAlarmHistory = UITableViewRowAction(style: UITableViewRowAction.Style.normal, title: "Change\nLogs", handler:{(action,indexrow) in
             self.tableView.setEditing(false, animated: true)
             if (alarm["state"] as! String) == "GONE" {
                 return
@@ -153,7 +153,7 @@ class AlarmListViewController: UITableViewController {
     }
     
    override func tableView(_ tableView: UITableView, didEndDisplaying cell: UITableViewCell, forRowAt indexPath: IndexPath) {
-        let uiimageview:UIImageView! = cell.viewWithTag(99) as! UIImageView!
+        let uiimageview:UIImageView! = cell.viewWithTag(99) as? UIImageView
         if uiimageview != nil {
             uiimageview.removeFromSuperview()
         }
@@ -269,7 +269,7 @@ class AlarmListViewController: UITableViewController {
             OperationQueue.main.addOperation {
                 navbar.isTranslucent = true
                 navctrl.view.addSubview(uiview)
-                navctrl.view.bringSubview(toFront: uiview)
+                navctrl.view.bringSubviewToFront( uiview)
             }
             self.view.isUserInteractionEnabled = false
             raxutils.navbarGlow(navbar: navbar, myColor: UIColor.white)

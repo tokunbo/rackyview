@@ -33,8 +33,8 @@ class CloseTicketViewController:UIViewController{
         (self.view.viewWithTag(4) as! UILabel).text?.append(ticket["ticket-id"] as! NSString as String)
         self.title = ticket["ticket-id"] as! NSString as String
         self.view.addGestureRecognizer( UITapGestureRecognizer(target: self, action: #selector(CloseTicketViewController.dismissKeyboard)))
-        NotificationCenter.default.addObserver(self, selector: #selector(CloseTicketViewController.keyboardDidAppear), name: NSNotification.Name.UIKeyboardDidShow, object: self.view.window)
-        NotificationCenter.default.addObserver(self, selector: #selector(CloseTicketViewController.keyboardDidDisappear), name: NSNotification.Name.UIKeyboardDidHide, object: self.view.window)
+        NotificationCenter.default.addObserver(self, selector: #selector(CloseTicketViewController.keyboardDidAppear), name: UIResponder.keyboardDidShowNotification, object: self.view.window)
+        NotificationCenter.default.addObserver(self, selector: #selector(CloseTicketViewController.keyboardDidDisappear), name: UIResponder.keyboardDidHideNotification, object: self.view.window)
         self.navigationItem.rightBarButtonItem = UIBarButtonItem(title: "CLOSE→", style: UIBarButtonItem.Style.plain, target: self, action: #selector(CloseTicketViewController.closeTicket))
     }
     
@@ -92,7 +92,7 @@ class CloseTicketViewController:UIViewController{
     }
 
     @IBAction func keyboardDidAppear(notification:NSNotification) {
-        let keyboardSize:CGRect! = (notification.userInfo?[UIKeyboardFrameBeginUserInfoKey] as? NSValue)?.cgRectValue
+        let keyboardSize:CGRect! = (notification.userInfo?[UIResponder.keyboardFrameBeginUserInfoKey] as? NSValue)?.cgRectValue
         if !viewMoved {
             raxutils.verticallyMoveView(uiview: self.view, moveUp: true, distance: Int(keyboardSize.height))
             viewMoved = true

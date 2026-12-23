@@ -22,8 +22,8 @@ class AlarmDetailViewController: UIViewController {
         self.navigationItem.rightBarButtonItem = UIBarButtonItem(title: "details", style: UIBarButtonItem.Style.plain, target: self, action: #selector(AlarmDetailViewController.details))
         raxutils.setUIBusy(v: self.parent?.view, isBusy: true)
         self.view.addGestureRecognizer( UITapGestureRecognizer(target: self, action: #selector(AlarmDetailViewController.dismissKeyboard)))
-        NotificationCenter.default.addObserver(self, selector: #selector(AlarmDetailViewController.keyboardAppearanceEvent), name: NSNotification.Name.UIKeyboardDidShow, object: nil)
-        NotificationCenter.default.addObserver(self, selector: #selector(AlarmDetailViewController.keyboardAppearanceEvent), name: NSNotification.Name.UIKeyboardDidHide, object: nil)
+        NotificationCenter.default.addObserver(self, selector: #selector(AlarmDetailViewController.keyboardAppearanceEvent), name: UIResponder.keyboardDidShowNotification, object: nil)
+        NotificationCenter.default.addObserver(self, selector: #selector(AlarmDetailViewController.keyboardAppearanceEvent), name: UIResponder.keyboardDidHideNotification, object: nil)
     }
     
     override func viewDidAppear(_ animated: Bool) {
@@ -184,7 +184,7 @@ class AlarmDetailViewController: UIViewController {
     }
     
     @IBAction func keyboardAppearanceEvent(notification:NSNotification) {
-        let keyboardSize:CGRect! = (notification.userInfo?[UIKeyboardFrameBeginUserInfoKey] as? NSValue)?.cgRectValue
+        let keyboardSize:CGRect! = (notification.userInfo?[UIResponder.keyboardFrameBeginUserInfoKey] as? NSValue)?.cgRectValue
         if(alarmCriteriaTextView.isFirstResponder) {
             alarmCriteriaTextView.contentInset.bottom += keyboardSize.height
             alarmCriteriaTextView.scrollIndicatorInsets.bottom += keyboardSize.height

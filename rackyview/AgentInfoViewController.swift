@@ -74,11 +74,11 @@ class AgentInfoViewController: UIViewController {
         var CPUsUsage:String = "CPUs: "
         let hostInfo:NSDictionary = ((agentInfoBasic["values"] as! NSArray)[0] as AnyObject).object(forKey: "host_info") as! NSDictionary
         
-        if (hostInfo["memory"] as! NSDictionary!) != nil  {
-            if ((hostInfo["memory"] as! NSDictionary!)["error"] as? String) != nil {
-                RAMUsage += ((hostInfo["memory"] as! NSDictionary!)["error"] as! String )
+        if (hostInfo["memory"] as? NSDictionary) != nil  {
+            if ((hostInfo["memory"] as! NSDictionary)["error"] as? String) != nil {
+                RAMUsage += ((hostInfo["memory"] as! NSDictionary)["error"] as! String )
             } else {
-                let meminfo:NSDictionary = (hostInfo["memory"] as! NSDictionary!)["info"] as! NSDictionary
+                let meminfo:NSDictionary = (hostInfo["memory"] as! NSDictionary)["info"] as! NSDictionary
                 RAMUsage += String(describing: (meminfo["used_percent"] as! NSNumber).intValue)
                 RAMUsage += "% ("
                 RAMUsage += String(describing: (meminfo["actual_used"] as! NSNumber).doubleValue / 1000000)
@@ -90,13 +90,13 @@ class AgentInfoViewController: UIViewController {
             RAMUsage += "N/A"
         }
         
-        if (hostInfo["filesystems"] as! NSDictionary!) != nil  {
-            if ((hostInfo["filesystems"] as! NSDictionary!)["error"] as? String) != nil {
-                DiskUsage += ((hostInfo["filesystems"] as! NSDictionary!)["error"] as! String )
-            } else if ((hostInfo["filesystems"] as! NSDictionary!)["info"] as! NSArray).count == 0 {
+        if (hostInfo["filesystems"] as? NSDictionary) != nil  {
+            if ((hostInfo["filesystems"] as! NSDictionary)["error"] as? String) != nil {
+                DiskUsage += ((hostInfo["filesystems"] as! NSDictionary)["error"] as! String )
+            } else if ((hostInfo["filesystems"] as! NSDictionary)["info"] as! NSArray).count == 0 {
                 DiskUsage = "N/A"
             } else {
-                let filesys:NSDictionary = ((hostInfo["filesystems"] as! NSDictionary!)["info"] as! NSArray)[0] as! NSDictionary
+                let filesys:NSDictionary = ((hostInfo["filesystems"] as! NSDictionary)["info"] as! NSArray)[0] as! NSDictionary
                 DiskUsage += "MountPoint: "+(filesys["dir_name"] as! String)
                 DiskUsage += "\n"+String(describing: Float((filesys["used"] as! NSNumber).intValue) / Float((filesys["total"] as! NSNumber).intValue) * 100)
                 DiskUsage += "% ("
@@ -109,13 +109,13 @@ class AgentInfoViewController: UIViewController {
             DiskUsage += "N/A"
         }
         
-        if (hostInfo["cpus"] as! NSDictionary!) != nil  {
-            if ((hostInfo["cpus"] as! NSDictionary!)["error"] as? String) != nil {
-                CPUsUsage += ((hostInfo["cpus"] as! NSDictionary!)["error"] as! String )
-            } else if ((hostInfo["cpus"] as! NSDictionary!)["info"] as! NSArray).count == 0 {
+        if (hostInfo["cpus"] as? NSDictionary) != nil  {
+            if ((hostInfo["cpus"] as! NSDictionary)["error"] as? String) != nil {
+                CPUsUsage += ((hostInfo["cpus"] as! NSDictionary)["error"] as! String )
+            } else if ((hostInfo["cpus"] as! NSDictionary)["info"] as! NSArray).count == 0 {
                 CPUsUsage = "N/A"
             } else {
-                for case let cpu as NSDictionary in (hostInfo["cpus"] as! NSDictionary!)["info"] as! NSArray {
+                for case let cpu as NSDictionary in (hostInfo["cpus"] as! NSDictionary)["info"] as! NSArray {
                     let idle = (cpu["idle"] as! NSNumber).doubleValue
                     let total = (cpu["total"] as! NSNumber).doubleValue
                     CPUsUsage += "\n"
