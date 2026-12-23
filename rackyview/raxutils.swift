@@ -6,8 +6,8 @@ import Security
 
 class raxutils {
     class func alert(title: String, message:String, vc: UIViewController, onDismiss:((UIAlertAction?)->())! ) {
-        let alert = UIAlertController(title: title, message: message, preferredStyle: UIAlertControllerStyle.alert)
-        alert.addAction(UIAlertAction(title: "OK", style: UIAlertActionStyle.default, handler: onDismiss))
+        let alert = UIAlertController(title: title, message: message, preferredStyle: UIAlertController.Style.alert)
+        alert.addAction(UIAlertAction(title: "OK", style: UIAlertAction.Style.default, handler: onDismiss))
         OperationQueue.main.addOperation {
             vc.present(alert, animated: true, completion: nil)
         }
@@ -250,9 +250,9 @@ class raxutils {
     }
     
     class func confirmDialog(title: String, message:String, vc: UIViewController, cancelAction:((UIAlertAction?)->())!, okAction:((UIAlertAction?)->())! ) {
-        let alert = UIAlertController(title: title, message: message, preferredStyle: UIAlertControllerStyle.alert)
-        alert.addAction(UIAlertAction(title: "Cancel", style: UIAlertActionStyle.default, handler: cancelAction))
-        alert.addAction(UIAlertAction(title: "OK", style: UIAlertActionStyle.destructive, handler: okAction))
+        let alert = UIAlertController(title: title, message: message, preferredStyle: UIAlertController.Style.alert)
+        alert.addAction(UIAlertAction(title: "Cancel", style: UIAlertAction.Style.default, handler: cancelAction))
+        alert.addAction(UIAlertAction(title: "OK", style: UIAlertAction.Style.destructive, handler: okAction))
         OperationQueue.main.addOperation {
             vc.present(alert, animated: true, completion: nil)
         }
@@ -513,7 +513,7 @@ class raxutils {
             }
             var actindview = UIActivityIndicatorView()
             v.endEditing(true)
-            actindview = UIActivityIndicatorView(activityIndicatorStyle: UIActivityIndicatorViewStyle.whiteLarge)
+            actindview = UIActivityIndicatorView(activityIndicatorStyle: UIActivityIndicatorView.Style.whiteLarge)
             actindview.tag = 777
             actindview.hidesWhenStopped = true
             actindview.color = UIColor.white

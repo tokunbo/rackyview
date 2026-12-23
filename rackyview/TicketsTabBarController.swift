@@ -11,14 +11,14 @@ class TicketsTabBarController: UITabBarController {
     
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
-        self.navigationController?.navigationBar.titleTextAttributes = [NSAttributedStringKey.foregroundColor: UIColor.white]
+        self.navigationController?.navigationBar.titleTextAttributes = [NSAttributedString.Key.foregroundColor: UIColor.white]
         self.navigationController?.setNavigationBarHidden(false, animated: true)
-        self.navigationItem.leftBarButtonItem = UIBarButtonItem(title: "<<wait...>>", style: UIBarButtonItemStyle.plain, target: self, action: #selector(TicketsTabBarController.actionDismiss))
+        self.navigationItem.leftBarButtonItem = UIBarButtonItem(title: "<<wait...>>", style: UIBarButtonItem.Style.plain, target: self, action: #selector(TicketsTabBarController.actionDismiss))
         self.navigationItem.leftBarButtonItem?.tintColor = UIColor.white
         self.navigationItem.leftBarButtonItem?.isEnabled = false
         self.navigationController?.navigationBar.barTintColor = UIColor.gray
         self.navigationController?.navigationBar.isTranslucent = false
-        self.navigationController?.navigationBar.titleTextAttributes = [NSAttributedStringKey.font:UIFont(name: "Avenir Next", size: 18)!, NSAttributedStringKey.foregroundColor: UIColor.white];
+        self.navigationController?.navigationBar.titleTextAttributes = [NSAttributedString.Key.font:UIFont(name: "Avenir Next", size: 18)!, NSAttributedString.Key.foregroundColor: UIColor.white];
         self.title = "Racky Tickets"
         self.tabBar.isHidden = true
         self.tabBar.backgroundImage = raxutils.createImageFromColor(myColor: UIColor(red: 0, green: 0, blue: 0, alpha: 0.7))
@@ -40,7 +40,7 @@ class TicketsTabBarController: UITabBarController {
         (self.viewControllers?[2] as! TicketListViewController).title = "Closed Tickets"
         (self.viewControllers?[2] as! TicketListViewController).t_status = "CLOSED"
         for tbItem in self.tabBar.items as [UITabBarItem]! {
-            tbItem.setTitleTextAttributes([NSAttributedStringKey.font:UIFont(name: "Avenir Next", size: 15)!], for: UIControlState.normal)
+            tbItem.setTitleTextAttributes([NSAttributedString.Key.font:UIFont(name: "Avenir Next", size: 15)!], for: UIControl.State.normal)
         }
         self.tabBar.isHidden = false
         OperationQueue().addOperation {

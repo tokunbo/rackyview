@@ -37,14 +37,14 @@ class TicketDetailsViewController: UIViewController {
             closeticketview.ticket =  self.ticket
             self.navigationController?.pushViewController(closeticketview, animated: true)
         }
-        let alert = UIAlertController(title: "Ticket Actions", message: "What would you like to do?", preferredStyle: UIAlertControllerStyle.actionSheet)
-        alert.addAction(UIAlertAction(title: "New comment", style: UIAlertActionStyle.default, handler: { (action:UIAlertAction) -> Void in
+        let alert = UIAlertController(title: "Ticket Actions", message: "What would you like to do?", preferredStyle: UIAlertController.Style.actionSheet)
+        alert.addAction(UIAlertAction(title: "New comment", style: UIAlertAction.Style.default, handler: { (action:UIAlertAction) -> Void in
             beginNewTicketCommentAction()
         }))
-        alert.addAction(UIAlertAction(title: "Close ticket", style: UIAlertActionStyle.default, handler: { (action:UIAlertAction) -> Void in
+        alert.addAction(UIAlertAction(title: "Close ticket", style: UIAlertAction.Style.default, handler: { (action:UIAlertAction) -> Void in
             beginCloseTicket()
         }))
-        alert.addAction(UIAlertAction(title: "Cancel", style: UIAlertActionStyle.destructive, handler: { (action:UIAlertAction) -> Void in
+        alert.addAction(UIAlertAction(title: "Cancel", style: UIAlertAction.Style.destructive, handler: { (action:UIAlertAction) -> Void in
             return
         }))
         self.present(alert, animated: true, completion: nil)
@@ -55,9 +55,9 @@ class TicketDetailsViewController: UIViewController {
 
             
         self.navigationController?.setNavigationBarHidden(false, animated: true)
-        self.navigationController?.navigationBar.titleTextAttributes = [NSAttributedStringKey.foregroundColor: UIColor.white]
+        self.navigationController?.navigationBar.titleTextAttributes = [NSAttributedString.Key.foregroundColor: UIColor.white]
         if((ticket["ticket-status"] as! NSString as String) != "CLOSED") {
-            self.navigationItem.rightBarButtonItem = UIBarButtonItem(title: "Edit", style: UIBarButtonItemStyle.plain, target: self, action: #selector(TicketDetailsViewController.edit))
+            self.navigationItem.rightBarButtonItem = UIBarButtonItem(title: "Edit", style: UIBarButtonItem.Style.plain, target: self, action: #selector(TicketDetailsViewController.edit))
         }
         self.navigationItem.leftBarButtonItem?.tintColor = UIColor.white
         self.navigationController?.navigationBar.barTintColor = UIColor(red: 0.0, green: 0.2, blue: 0.3, alpha: 100.0)
