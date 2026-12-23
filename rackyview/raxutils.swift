@@ -240,7 +240,9 @@ class raxutils {
     }
     
     class func showPrivacyPolicy() {
-        UIApplication.shared.openURL(NSURL(string:"https://github.com/tokunbo/Rackyview/wiki/Rackyview-Privacy-Policy")! as URL)
+        if let url = URL(string: "https://github.com/tokunbo/Rackyview/wiki/Rackyview-Privacy-Policy") {
+            UIApplication.shared.open(url, options: [:], completionHandler: nil)
+        }
     }
     
     class func getVersion() -> String {
