@@ -19,9 +19,10 @@ jobs:
 
       - name: Build Rackyview (iOS Simulator)
         run: |
+          set -o pipefail
           xcodebuild -project Rackyview.xcodeproj \
             -scheme Rackyview \
             -destination 'generic/platform=iOS Simulator' \
             -configuration Debug \
             CODE_SIGNING_ALLOWED=NO \
-            build
+            build 2>&1 | tee build.log || { echo "=== COMPILER ERRORS ==="; grep -n "error:" build.log | head -n 50; exit 1; }
