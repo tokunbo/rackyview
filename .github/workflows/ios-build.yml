@@ -20,7 +20,7 @@ jobs:
       - name: Build Rackyview (iOS Simulator)
         run: |
           xcodebuild -project Rackyview.xcodeproj \
-            -target Rackyview \
+            -scheme Rackyview \
             -destination 'generic/platform=iOS Simulator' \
             -configuration Debug \
             CODE_SIGNING_ALLOWED=NO \
