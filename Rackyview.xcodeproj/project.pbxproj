@@ -48,7 +48,6 @@
 		7A3ED4CB1AFC408D00723B32 /* CloseTicketViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A3ED4CA1AFC408D00723B32 /* CloseTicketViewController.swift */; };
 		7A45D57A1AC63AD500F5F196 /* RackyviewBanner.png in Resources */ = {isa = PBXBuildFile; fileRef = 7A45D5791AC63AD500F5F196 /* RackyviewBanner.png */; };
 		7A4661D21B367DF600A5BBF4 /* AlarmChangelogListViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A4661D11B367DF600A5BBF4 /* AlarmChangelogListViewController.swift */; };
-		7A4679C71AE3E968003E763F /* Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 7A4679C61AE3E968003E763F /* Info.plist */; };
 		7A46CB691990568F00BCA7FD /* yellowdot.png in Resources */ = {isa = PBXBuildFile; fileRef = 7A46CB681990568F00BCA7FD /* yellowdot.png */; };
 		7A46CB6B199189B600BCA7FD /* GlobalState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A46CB6A199189B600BCA7FD /* GlobalState.swift */; };
 		7A46CB721992DCC800BCA7FD /* bellicon.png in Resources */ = {isa = PBXBuildFile; fileRef = 7A46CB6E1992DCC800BCA7FD /* bellicon.png */; };
@@ -584,7 +583,6 @@
 				7ADCD7131ADCA6B200E02DA6 /* rackyviewICON_152x152.png in Resources */,
 				7A65AF0419F4A4F800D899DE /* Media.xcassets in Resources */,
 				7ADCD7141ADCA6B200E02DA6 /* rackyviewICON_180x180.png in Resources */,
-				7A4679C71AE3E968003E763F /* Info.plist in Resources */,
 				7AC3D21B1ADC5C7D006D5B47 /* greendot_small.png in Resources */,
 				7A46CB741992DCC800BCA7FD /* clockicon.png in Resources */,
 				7AC3D21C1ADC5C7D006D5B47 /* reddot_small.png in Resources */,
