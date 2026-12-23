@@ -16,11 +16,11 @@ class ProcessListViewController: UITableViewController {
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         self.view.backgroundColor = UIColor.gray
-        self.navigationController?.navigationBar.titleTextAttributes = [NSAttributedStringKey.foregroundColor: UIColor.white]
+        self.navigationController?.navigationBar.titleTextAttributes = [NSAttributedString.Key.foregroundColor: UIColor.white]
         self.navigationController?.setNavigationBarHidden(false, animated: true)
-        self.navigationItem.leftBarButtonItem = UIBarButtonItem(title: "←Back", style: UIBarButtonItemStyle.plain, target: self, action: #selector(ProcessListViewController.actionDismiss))
+        self.navigationItem.leftBarButtonItem = UIBarButtonItem(title: "←Back", style: UIBarButtonItem.Style.plain, target: self, action: #selector(ProcessListViewController.actionDismiss))
         self.navigationItem.leftBarButtonItem?.tintColor = UIColor.white
-        self.navigationItem.rightBarButtonItem = UIBarButtonItem(title: "sort", style: UIBarButtonItemStyle.plain, target: self, action: #selector(ProcessListViewController.sortProcesses))
+        self.navigationItem.rightBarButtonItem = UIBarButtonItem(title: "sort", style: UIBarButtonItem.Style.plain, target: self, action: #selector(ProcessListViewController.sortProcesses))
         self.navigationItem.rightBarButtonItem?.tintColor = UIColor.white
         self.navigationController?.navigationBar.barTintColor = UIColor(red: 0.2, green: 0.2, blue: 0.2, alpha: 1.0)
         self.navigationController?.navigationBar.isTranslucent = false
@@ -71,26 +71,26 @@ class ProcessListViewController: UITableViewController {
             self.processes = self.processes.sortedArray(using: [NSSortDescriptor(key: self.sortKey, ascending: self.sortAscend, selector:Selector(self.sortSelector))]) as NSArray
             self.tableView.reloadData()
         }
-        let alert = UIAlertController(title: "Sort "+String(processes.count)+" processes by...", message: "", preferredStyle: UIAlertControllerStyle.actionSheet)
-        alert.addAction(UIAlertAction(title: "Name", style: UIAlertActionStyle.default, handler: { (action:UIAlertAction) -> Void in
+        let alert = UIAlertController(title: "Sort "+String(processes.count)+" processes by...", message: "", preferredStyle: UIAlertController.Style.actionSheet)
+        alert.addAction(UIAlertAction(title: "Name", style: UIAlertAction.Style.default, handler: { (action:UIAlertAction) -> Void in
             self.sortKey = "state_name"
             self.sortAscend = true
             self.sortSelector = "localizedCaseInsensitiveCompare:"
             doSort()
         }))
-        alert.addAction(UIAlertAction(title: "RAM", style: UIAlertActionStyle.default, handler: { (action:UIAlertAction) -> Void in
+        alert.addAction(UIAlertAction(title: "RAM", style: UIAlertAction.Style.default, handler: { (action:UIAlertAction) -> Void in
             self.sortKey = "memory_resident"
             self.sortAscend = false
             self.sortSelector = "compare:"
             doSort()
         }))
-        alert.addAction(UIAlertAction(title: "PID", style: UIAlertActionStyle.default, handler: { (action:UIAlertAction) -> Void in
+        alert.addAction(UIAlertAction(title: "PID", style: UIAlertAction.Style.default, handler: { (action:UIAlertAction) -> Void in
             self.sortKey = "pid"
             self.sortAscend = true
             self.sortSelector = "compare:"
             doSort()
         }))
-        alert.addAction(UIAlertAction(title:"CANCEL", style: UIAlertActionStyle.destructive, handler: {
+        alert.addAction(UIAlertAction(title:"CANCEL", style: UIAlertAction.Style.destructive, handler: {
             (action:UIAlertAction) -> Void in
             return
         }))

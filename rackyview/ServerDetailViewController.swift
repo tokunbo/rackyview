@@ -25,7 +25,7 @@ class ServerDetailViewController: UIViewController {
             alreadyAutoRefreshed = true
         }
         raxutils.setUIBusy(v: self.view, isBusy: true)
-        self.navigationItem.rightBarButtonItem = UIBarButtonItem(title: "Details", style: UIBarButtonItemStyle.plain, target: self, action: #selector(ServerDetailViewController.details))
+        self.navigationItem.rightBarButtonItem = UIBarButtonItem(title: "Details", style: UIBarButtonItem.Style.plain, target: self, action: #selector(ServerDetailViewController.details))
         self.title = (server["server"] as! NSDictionary)["name"] as! NSString! as String!
         let textview = self.view.viewWithTag(1) as! UITextView
         textview.text = "Public IPs:\n"
@@ -117,16 +117,16 @@ class ServerDetailViewController: UIViewController {
         }
         let selectrebootType:()->() = {
             let message = "We can reboot soft, tell the OS to gracefully shutdown and restart.\n Or go hardcore, similar to just cutting the power for a moment.\n What do you wanna do?"
-            let alert = UIAlertController(title: "Reboot method", message: message, preferredStyle: UIAlertControllerStyle.actionSheet)
-            alert.addAction(UIAlertAction(title: "Soft", style: UIAlertActionStyle.destructive, handler: { (action:UIAlertAction) -> Void in
+            let alert = UIAlertController(title: "Reboot method", message: message, preferredStyle: UIAlertController.Style.actionSheet)
+            alert.addAction(UIAlertAction(title: "Soft", style: UIAlertAction.Style.destructive, handler: { (action:UIAlertAction) -> Void in
                 reboottype = "SOFT"
                 askForConfirmationAgain()
             }))
-            alert.addAction(UIAlertAction(title: "Hard", style: UIAlertActionStyle.destructive, handler: { (action:UIAlertAction) -> Void in
+            alert.addAction(UIAlertAction(title: "Hard", style: UIAlertAction.Style.destructive, handler: { (action:UIAlertAction) -> Void in
                 reboottype = "HARD"
                 askForConfirmationAgain()
             } ))
-            alert.addAction(UIAlertAction(title: "*** Don't Do Anything ***", style: UIAlertActionStyle.cancel, handler: { (action:UIAlertAction) -> Void in
+            alert.addAction(UIAlertAction(title: "*** Don't Do Anything ***", style: UIAlertAction.Style.cancel, handler: { (action:UIAlertAction) -> Void in
                 return
             } ))
             self.present(alert, animated: true, completion: nil)

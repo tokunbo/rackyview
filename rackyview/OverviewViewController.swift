@@ -61,13 +61,13 @@ class OverviewViewController: UIViewController {
     
     func updateUI(viewingstate:String, entities:NSMutableArray, viewButtonColor:UIColor, alarmCount:Int) {
         self.viewingState = viewingstate
-        self.criticalbutton.setTitle("Critical ("+String(self.criticalEntities.count)+")", for: UIControlState.normal)
-        self.warningbutton.setTitle("Warning ("+String(self.warningEntities.count)+")", for: UIControlState.normal)
-        self.okbutton.setTitle("OK ("+String(self.okEntities.count)+")", for: UIControlState.normal)
+        self.criticalbutton.setTitle("Critical ("+String(self.criticalEntities.count)+")", for: UIControl.State.normal)
+        self.warningbutton.setTitle("Warning ("+String(self.warningEntities.count)+")", for: UIControl.State.normal)
+        self.okbutton.setTitle("OK ("+String(self.okEntities.count)+")", for: UIControl.State.normal)
         
-        self.bignumberbutton.setTitle(String(entities.count), for: UIControlState.normal)
+        self.bignumberbutton.setTitle(String(entities.count), for: UIControl.State.normal)
         self.attentionstate.text = "in "+self.viewingState+" state"
-        self.bigviewbutton.setTitle("View "+self.viewingState+" Entities", for: UIControlState.normal)
+        self.bigviewbutton.setTitle("View "+self.viewingState+" Entities", for: UIControl.State.normal)
         self.bigviewbutton.backgroundColor = viewButtonColor
         raxutils.flashView(v: self.bigviewbutton)
         raxutils.imageHueFlash(myImageView: self.bellIcon, myDuration: 1.0, myColor: viewButtonColor)

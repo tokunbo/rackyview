@@ -14,9 +14,9 @@ class NoAlarmsViewController: UIViewController {
     override func viewWillAppear(_ animated: Bool) {
         let selector = #selector(self.actionDismiss)
         super.viewWillAppear(animated)
-        self.navigationController?.navigationBar.titleTextAttributes = [NSAttributedStringKey.foregroundColor: UIColor.white]
+        self.navigationController?.navigationBar.titleTextAttributes = [NSAttributedString.Key.foregroundColor: UIColor.white]
         self.navigationController?.setNavigationBarHidden(false, animated: true)
-        self.navigationItem.leftBarButtonItem = UIBarButtonItem(title: "← Retry", style: UIBarButtonItemStyle.plain,
+        self.navigationItem.leftBarButtonItem = UIBarButtonItem(title: "← Retry", style: UIBarButtonItem.Style.plain,
                                                                 target: self, action: selector) as UIBarButtonItem
         self.navigationItem.leftBarButtonItem?.tintColor = UIColor.white
         self.navigationController?.navigationBar.barTintColor = UIColor.black

@@ -55,8 +55,8 @@ class NewTicketCommentViewController: UIViewController {
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         self.navigationController?.setNavigationBarHidden(false, animated: true)
-        self.navigationController?.navigationBar.titleTextAttributes = [NSAttributedStringKey.foregroundColor: UIColor.white]
-        self.navigationItem.rightBarButtonItem = UIBarButtonItem(title: "POST→", style: UIBarButtonItemStyle.plain, target: self, action: #selector(NewTicketCommentViewController.postComment))
+        self.navigationController?.navigationBar.titleTextAttributes = [NSAttributedString.Key.foregroundColor: UIColor.white]
+        self.navigationItem.rightBarButtonItem = UIBarButtonItem(title: "POST→", style: UIBarButtonItem.Style.plain, target: self, action: #selector(NewTicketCommentViewController.postComment))
         self.navigationItem.leftBarButtonItem?.tintColor = UIColor.white
         self.navigationController?.navigationBar.barTintColor = UIColor(red: 0.0, green: 0.2, blue: 0.3, alpha: 100.0)
         self.navigationController?.navigationBar.isTranslucent = false
