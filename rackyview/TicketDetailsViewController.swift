@@ -12,7 +12,7 @@ class TicketDetailsViewController: UIViewController {
     
     @IBAction func handleSwipeEvent(swipeEvent: UISwipeGestureRecognizer) {
         let btn:UIButton = UIButton()
-        if(swipeEvent.direction == UISwipeGestureRecognizerDirection.left) {
+        if(swipeEvent.direction == UISwipeGestureRecognizer.Direction.left) {
             btn.titleLabel?.text = "→"
         } else {
             btn.titleLabel?.text = "←"
@@ -75,10 +75,10 @@ class TicketDetailsViewController: UIViewController {
         self.title = ticket["ticket-id"] as! NSString as String
         
         let swipeleft = UISwipeGestureRecognizer(target: self, action: #selector(TicketDetailsViewController.handleSwipeEvent))
-        swipeleft.direction = UISwipeGestureRecognizerDirection.left
+        swipeleft.direction = UISwipeGestureRecognizer.Direction.left
         self.view.addGestureRecognizer(swipeleft)
         let swiperight = UISwipeGestureRecognizer(target: self, action: #selector(TicketDetailsViewController.handleSwipeEvent))
-        swiperight.direction = UISwipeGestureRecognizerDirection.right
+        swiperight.direction = UISwipeGestureRecognizer.Direction.right
         self.view.addGestureRecognizer(swiperight)
         
     }

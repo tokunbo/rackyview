@@ -120,7 +120,7 @@ class ProcessListViewController: UITableViewController {
         let process:NSDictionary = processes[indexPath.row] as! NSDictionary
         tableView.cellForRow(at: indexPath)?.isSelected = false
         tableView.reloadRows(at: [indexPath], with: UITableView.RowAnimation.fade)
-        raxutils.confirmDialog(title: (process["state_name"] as? String)+"\n\nCopy this info to clipboard?",
+        raxutils.confirmDialog(title: (process["state_name"] as? String ?? "")+"\n\nCopy this info to clipboard?",
             message: String(describing: process), vc: self,
             cancelAction:{ (action:UIAlertAction!) -> Void in
                 return
