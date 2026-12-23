@@ -99,13 +99,13 @@ class CreateTicketViewController:UIViewController,UITextViewDelegate {
         let updateUI:()->() = {
             OperationQueue.main.addOperation {
                 self.ticketCategoryLabel.text = self.primaryCategoryName + " → " + self.subCategoryName
-                self.navigationItem.rightBarButtonItem = UIBarButtonItem(title: "Submit→", style: UIBarButtonItemStyle.plain, target: self, action: #selector(CreateTicketViewController.submitButtonTapped))
+                self.navigationItem.rightBarButtonItem = UIBarButtonItem(title: "Submit→", style: UIBarButtonItem.Style.plain, target: self, action: #selector(CreateTicketViewController.submitButtonTapped))
             }
         }
         showPrimaryCategories = {
-            let alert = UIAlertController(title: "New Ticket", message: "Select Category(Step 1 of 2)", preferredStyle: UIAlertControllerStyle.actionSheet)
+            let alert = UIAlertController(title: "New Ticket", message: "Select Category(Step 1 of 2)", preferredStyle: UIAlertController.Style.actionSheet)
             for tc in (ticketCategories["categories"] as! NSDictionary)["category"] as! NSArray {
-                alert.addAction(UIAlertAction(title: (tc as! NSDictionary)["name"] as? String, style: UIAlertActionStyle.default, handler: {
+                alert.addAction(UIAlertAction(title: (tc as! NSDictionary)["name"] as? String, style: UIAlertAction.Style.default, handler: {
                     (action:UIAlertAction) -> Void in
                     self.primaryCategoryName = (tc as! NSDictionary)["name"] as! String
                     self.primaryCategoryID = (tc as! NSDictionary)["id"] as! String
@@ -113,7 +113,7 @@ class CreateTicketViewController:UIViewController,UITextViewDelegate {
                     showSubCategories()
                 }))
             }
-            alert.addAction(UIAlertAction(title:"CANCEL", style: UIAlertActionStyle.destructive, handler: {
+            alert.addAction(UIAlertAction(title:"CANCEL", style: UIAlertAction.Style.destructive, handler: {
                 (action:UIAlertAction) -> Void in
                 self.dismiss()
             }))
@@ -121,16 +121,16 @@ class CreateTicketViewController:UIViewController,UITextViewDelegate {
             self.present(alert, animated: true, completion: nil)
         }
         showSubCategories = {
-            let alert = UIAlertController(title: "New Ticket", message: "Select SUBCategory(Step 2 of 2)", preferredStyle: UIAlertControllerStyle.actionSheet)
+            let alert = UIAlertController(title: "New Ticket", message: "Select SUBCategory(Step 2 of 2)", preferredStyle: UIAlertController.Style.actionSheet)
             for sc in subcategories {
-                alert.addAction(UIAlertAction(title: (sc as! NSDictionary)["name"] as? String, style: UIAlertActionStyle.default, handler: {
+                alert.addAction(UIAlertAction(title: (sc as! NSDictionary)["name"] as? String, style: UIAlertAction.Style.default, handler: {
                     (action:UIAlertAction) -> Void in
                     self.subCategoryName = (sc as! NSDictionary)["name"] as! String
                     self.subCategoryID = (sc as! NSDictionary)["id"] as! String
                     updateUI()
                 }))
             }
-            alert.addAction(UIAlertAction(title:"CANCEL", style: UIAlertActionStyle.destructive, handler: {
+            alert.addAction(UIAlertAction(title:"CANCEL", style: UIAlertAction.Style.destructive, handler: {
                 (action:UIAlertAction) -> Void in
                 self.dismiss()
             }))

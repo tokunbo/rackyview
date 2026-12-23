@@ -29,9 +29,9 @@ class EntityListViewController: UITableViewController {
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         self.view.backgroundColor = UIColor.gray
-        self.navigationController?.navigationBar.titleTextAttributes = [NSAttributedStringKey.foregroundColor: UIColor.white]
+        self.navigationController?.navigationBar.titleTextAttributes = [NSAttributedString.Key.foregroundColor: UIColor.white]
         self.navigationController?.setNavigationBarHidden(false, animated: true)
-        self.navigationItem.leftBarButtonItem = UIBarButtonItem(title: "←Dismiss", style: UIBarButtonItemStyle.plain, target: self, action: #selector(EntityListViewController.actionDismiss))
+        self.navigationItem.leftBarButtonItem = UIBarButtonItem(title: "←Dismiss", style: UIBarButtonItem.Style.plain, target: self, action: #selector(EntityListViewController.actionDismiss))
         self.navigationController?.navigationBar.barTintColor = raxutils.getColorForState(state: viewingstate)
         self.navigationController?.navigationBar.tintColor = UIColor.white
         self.navigationController?.navigationBar.isTranslucent = false
@@ -54,7 +54,7 @@ class EntityListViewController: UITableViewController {
             previouslySelectedIndexPath = nil
         }
         if displayingFavorites {
-            self.navigationItem.rightBarButtonItem = UIBarButtonItem(title: "stream", style: UIBarButtonItemStyle.plain, target: self, action: #selector(EntityListViewController.confirmStartStream))
+            self.navigationItem.rightBarButtonItem = UIBarButtonItem(title: "stream", style: UIBarButtonItem.Style.plain, target: self, action: #selector(EntityListViewController.confirmStartStream))
             self.title = "Favorite Entities"
         }
     }
@@ -141,7 +141,7 @@ class EntityListViewController: UITableViewController {
         }
     }
     
-    override func tableView(_ tableView: UITableView, commit editingStyle: UITableViewCellEditingStyle, forRowAt indexPath: IndexPath) {
+    override func tableView(_ tableView: UITableView, commit editingStyle: UITableViewCell.EditingStyle, forRowAt indexPath: IndexPath) {
         return//Apparently this empty function is required for cell buttons to show up.
     }
     

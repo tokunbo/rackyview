@@ -167,15 +167,15 @@ class LoginViewController: UIViewController,URLSessionTaskDelegate {
     }
     
     func handleTwoFactorAuth() {
-        let alert = UIAlertController(title: "TwoFactorAuth detected", message: "In a moment you should get a numerical code via SMS. Enter it below:", preferredStyle: UIAlertControllerStyle.alert)
+        let alert = UIAlertController(title: "TwoFactorAuth detected", message: "In a moment you should get a numerical code via SMS. Enter it below:", preferredStyle: UIAlertController.Style.alert)
         alert.addTextField(configurationHandler: {(textField: UITextField) in
             textField.placeholder = "Code"
         })
-        alert.addAction(UIAlertAction(title: "Cancel", style: UIAlertActionStyle.default, handler: { action in
+        alert.addAction(UIAlertAction(title: "Cancel", style: UIAlertAction.Style.default, handler: { action in
             raxutils.setUIBusy(v: nil, isBusy: false)
             return
         }))
-        alert.addAction(UIAlertAction(title: "Send", style: UIAlertActionStyle.destructive, handler: { action in
+        alert.addAction(UIAlertAction(title: "Send", style: UIAlertAction.Style.destructive, handler: { action in
             let code:String = (alert.textFields![0]).text!
             if(code.lengthOfBytes(using: String.Encoding.utf8) < 1) {
                 raxutils.setUIBusy(v: nil, isBusy: false)

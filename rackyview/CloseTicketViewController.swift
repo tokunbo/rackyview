@@ -35,7 +35,7 @@ class CloseTicketViewController:UIViewController{
         self.view.addGestureRecognizer( UITapGestureRecognizer(target: self, action: #selector(CloseTicketViewController.dismissKeyboard)))
         NotificationCenter.default.addObserver(self, selector: #selector(CloseTicketViewController.keyboardDidAppear), name: NSNotification.Name.UIKeyboardDidShow, object: self.view.window)
         NotificationCenter.default.addObserver(self, selector: #selector(CloseTicketViewController.keyboardDidDisappear), name: NSNotification.Name.UIKeyboardDidHide, object: self.view.window)
-        self.navigationItem.rightBarButtonItem = UIBarButtonItem(title: "CLOSE→", style: UIBarButtonItemStyle.plain, target: self, action: #selector(CloseTicketViewController.closeTicket))
+        self.navigationItem.rightBarButtonItem = UIBarButtonItem(title: "CLOSE→", style: UIBarButtonItem.Style.plain, target: self, action: #selector(CloseTicketViewController.closeTicket))
     }
     
     override func viewDidAppear(_ animated: Bool) {

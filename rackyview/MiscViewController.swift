@@ -14,16 +14,16 @@ class MiscViewController: UIViewController {
     
     func disableRememberPasswordButton() {
         let btn = self.view.viewWithTag(3) as! UIButton
-        btn.setTitle("1 password saved", for: UIControlState.disabled)
+        btn.setTitle("1 password saved", for: UIControl.State.disabled)
         btn.backgroundColor = UIColor.gray
         btn.isEnabled = false
     }
     
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
-        self.navigationController?.navigationBar.titleTextAttributes = [NSAttributedStringKey.foregroundColor: UIColor.white]
+        self.navigationController?.navigationBar.titleTextAttributes = [NSAttributedString.Key.foregroundColor: UIColor.white]
         self.navigationController?.setNavigationBarHidden(false, animated: true)
-        self.navigationItem.leftBarButtonItem = UIBarButtonItem(title: "←Back", style: UIBarButtonItemStyle.plain, target: self, action: #selector(MiscViewController.actionDismiss))
+        self.navigationItem.leftBarButtonItem = UIBarButtonItem(title: "←Back", style: UIBarButtonItem.Style.plain, target: self, action: #selector(MiscViewController.actionDismiss))
         self.navigationItem.leftBarButtonItem?.tintColor = UIColor.white
         self.navigationController?.navigationBar.barTintColor = UIColor(red: 0.2, green: 0.2, blue: 0.2, alpha: 1.0)
         self.navigationController?.navigationBar.isTranslucent = false
@@ -112,11 +112,11 @@ class MiscViewController: UIViewController {
             raxutils.setUIBusy(v: nil, isBusy: false)
         }
         let getPasswordDialog:()->() = {
-            let alert = UIAlertController(title: "Save Password to keychain", message: "Enter your password.", preferredStyle: UIAlertControllerStyle.alert)
-            alert.addAction(UIAlertAction(title: "Cancel", style: UIAlertActionStyle.default, handler: { action in
+            let alert = UIAlertController(title: "Save Password to keychain", message: "Enter your password.", preferredStyle: UIAlertController.Style.alert)
+            alert.addAction(UIAlertAction(title: "Cancel", style: UIAlertAction.Style.default, handler: { action in
                 return
             }))
-            alert.addAction(UIAlertAction(title: "Save", style: UIAlertActionStyle.destructive, handler: { action in
+            alert.addAction(UIAlertAction(title: "Save", style: UIAlertAction.Style.destructive, handler: { action in
                 let p:String = (alert.textFields![0] as UITextField).text!
                 if(p.lengthOfBytes(using: String.Encoding.utf8) < 1) {
                     raxutils.alert(title: "Error", message: "Password cannot be blank", vc: self, onDismiss: nil)
