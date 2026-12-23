@@ -51,7 +51,7 @@ class LoginViewController: UIViewController,URLSessionTaskDelegate {
         OperationQueue.main.addOperation {
             self.view.setNeedsDisplay()
             if(error != nil) {
-                raxutils.alert(title: "Login Error",message:"Username or password not correct.\n\n\n"+String(stringInterpolationSegment: error!),vc:self,onDismiss: nil)
+                raxutils.alert(title: "Login Error",message:"Username or password not correct.\n\n\n"+String(describing: error!),vc:self,onDismiss: nil)
                 raxutils.setUIBusy(v: nil, isBusy: false)
                 return
             }
@@ -237,7 +237,7 @@ class LoginViewController: UIViewController,URLSessionTaskDelegate {
     func urlSession(_ session: URLSession, task: URLSessionTask, didCompleteWithError error: Error?) {
         if(GlobalState.instance.sessionid == nil || error != nil) {
             if error != nil {
-                raxutils.reportGenericError(vc: self,message: "Some kind of problem with code verification...\n\n"+String(stringInterpolationSegment: error))
+                raxutils.reportGenericError(vc: self,message: "Some kind of problem with code verification...\n\n"+String(describing: error))
             } else {
                 raxutils.alert(title: "Code Error", message: "This doesn't seem to be the correct verification code. Please try again.", vc: self, onDismiss: nil)
             }

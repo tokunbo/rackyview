@@ -108,9 +108,9 @@ class ProcessListViewController: UITableViewController {
         } else {
             let memusage = (process["memory_resident"] as! NSNumber).intValue
             if memusage / 1000 > 999 {
-                (cell.viewWithTag(3) as! UILabel).text?.append(String(stringInterpolationSegment: Float(memusage)/Float(1000000))+" MB")
+                (cell.viewWithTag(3) as! UILabel).text?.append(String(describing: Float(memusage)/Float(1000000))+" MB")
             } else {
-                (cell.viewWithTag(3) as! UILabel).text?.append(String(stringInterpolationSegment: Float(memusage)/Float(1000))+" KB")
+                (cell.viewWithTag(3) as! UILabel).text?.append(String(describing: Float(memusage)/Float(1000))+" KB")
             }
         }
         return cell
@@ -121,12 +121,12 @@ class ProcessListViewController: UITableViewController {
         tableView.cellForRow(at: indexPath)?.isSelected = false
         tableView.reloadRows(at: [indexPath], with: UITableViewRowAnimation.fade)
         raxutils.confirmDialog(title: (process["state_name"] as! String!)+"\n\nCopy this info to clipboard?",
-            message: String(stringInterpolationSegment: process), vc: self,
+            message: String(describing: process), vc: self,
             cancelAction:{ (action:UIAlertAction!) -> Void in
                 return
             },
             okAction:{ (action:UIAlertAction!) -> Void in
-                UIPasteboard.general.string = String(stringInterpolationSegment: process)
+                UIPasteboard.general.string = String(describing: process)
             })
     }
 

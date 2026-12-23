@@ -79,11 +79,11 @@ class AgentInfoViewController: UIViewController {
                 RAMUsage += ((hostInfo["memory"] as! NSDictionary!)["error"] as! String )
             } else {
                 let meminfo:NSDictionary = (hostInfo["memory"] as! NSDictionary!)["info"] as! NSDictionary
-                RAMUsage += String(stringInterpolationSegment: (meminfo["used_percent"] as! NSNumber).intValue)
+                RAMUsage += String(describing: (meminfo["used_percent"] as! NSNumber).intValue)
                 RAMUsage += "% ("
-                RAMUsage += String(stringInterpolationSegment: (meminfo["actual_used"] as! NSNumber).doubleValue / 1000000)
+                RAMUsage += String(describing: (meminfo["actual_used"] as! NSNumber).doubleValue / 1000000)
                 RAMUsage += " MB of "
-                RAMUsage += String(stringInterpolationSegment: ((meminfo["actual_used"] as! NSNumber).doubleValue + (meminfo["actual_free"] as! NSNumber).doubleValue)/1000000)
+                RAMUsage += String(describing: ((meminfo["actual_used"] as! NSNumber).doubleValue + (meminfo["actual_free"] as! NSNumber).doubleValue)/1000000)
                 RAMUsage += " MB)"
             }
         } else {
@@ -98,11 +98,11 @@ class AgentInfoViewController: UIViewController {
             } else {
                 let filesys:NSDictionary = ((hostInfo["filesystems"] as! NSDictionary!)["info"] as! NSArray)[0] as! NSDictionary
                 DiskUsage += "MountPoint: "+(filesys["dir_name"] as! String)
-                DiskUsage += "\n"+String(stringInterpolationSegment: Float((filesys["used"] as! NSNumber).intValue) / Float((filesys["total"] as! NSNumber).intValue) * 100)
+                DiskUsage += "\n"+String(describing: Float((filesys["used"] as! NSNumber).intValue) / Float((filesys["total"] as! NSNumber).intValue) * 100)
                 DiskUsage += "% ("
-                DiskUsage += String( stringInterpolationSegment: (filesys["used"] as! NSNumber).doubleValue/1000)
+                DiskUsage += String(describing: (filesys["used"] as! NSNumber).doubleValue/1000)
                 DiskUsage += " MB of "
-                DiskUsage += String( stringInterpolationSegment: (filesys["total"] as! NSNumber).doubleValue/1000)
+                DiskUsage += String(describing: (filesys["total"] as! NSNumber).doubleValue/1000)
                 DiskUsage += " MB)"
             }
         } else {
@@ -120,7 +120,7 @@ class AgentInfoViewController: UIViewController {
                     let total = (cpu["total"] as! NSNumber).doubleValue
                     CPUsUsage += "\n"
                     CPUsUsage += cpu["name"] as! String
-                    CPUsUsage += " at " + String(stringInterpolationSegment: NSNumber(value: idle / total).intValue ) + "%"
+                    CPUsUsage += " at " + String(describing: NSNumber(value: idle / total).intValue ) + "%"
                 }
             }
         } else {
@@ -153,12 +153,12 @@ class AgentInfoViewController: UIViewController {
             if ametric == nil {
                 raxutils.reportGenericError(vc: self, message: "Couldn't get metric data. Sorry.")
             } else {
-                raxutils.confirmDialog(title: atype+" data\n\nCopy this info to clipboard?", message: String(stringInterpolationSegment: ametric), vc: self,
+                raxutils.confirmDialog(title: atype+" data\n\nCopy this info to clipboard?", message: String(describing: ametric), vc: self,
                     cancelAction:{ (action:UIAlertAction!) -> Void in
                         return
                     },
                     okAction:{ (action:UIAlertAction!) -> Void in
-                        UIPasteboard.general.string = String(stringInterpolationSegment: ametric)
+                        UIPasteboard.general.string = String(describing: ametric)
                     })
             }
         }

@@ -8,12 +8,12 @@ class ServerDetailViewController: UIViewController {
     var alreadyAutoRefreshed:Bool = false
     
     @IBAction func details () {
-        raxutils.confirmDialog(title: "A lot of details about this server. Copy this info to clipboard?", message: String(stringInterpolationSegment: server), vc: self,
+        raxutils.confirmDialog(title: "A lot of details about this server. Copy this info to clipboard?", message: String(describing: server), vc: self,
             cancelAction:{ (action:UIAlertAction!) -> Void in
                 return
             },
             okAction:{ (action:UIAlertAction!) -> Void in
-                UIPasteboard.general.string = String(stringInterpolationSegment: self.server)
+                UIPasteboard.general.string = String(describing: self.server)
         })
     }
     
@@ -26,7 +26,7 @@ class ServerDetailViewController: UIViewController {
         }
         raxutils.setUIBusy(v: self.view, isBusy: true)
         self.navigationItem.rightBarButtonItem = UIBarButtonItem(title: "Details", style: UIBarButtonItem.Style.plain, target: self, action: #selector(ServerDetailViewController.details))
-        self.title = (server["server"] as! NSDictionary)["name"] as! NSString! as String!
+        self.title = (server["server"] as! NSDictionary)["name"] as? String
         let textview = self.view.viewWithTag(1) as! UITextView
         textview.text = "Public IPs:\n"
         for address in ((server["server"] as! NSDictionary)["addresses"] as! NSDictionary)["public"] as! NSArray {
@@ -72,12 +72,12 @@ class ServerDetailViewController: UIViewController {
     
     @IBAction func viewAgentInfoButtonPressed() {
         let agentinfoview = UIStoryboard(name:"Main",bundle:nil).instantiateViewController(withIdentifier: "AgentInfoViewController") as! AgentInfoViewController
-        agentinfoview.agentid = (server["server"] as! NSDictionary)["id"] as! NSString! as String!
+        agentinfoview.agentid = (server["server"] as! NSDictionary)["id"] as? String
         if agentinfoview.agentid == nil {
             raxutils.alert(title: "No Agent installed", message:"No agentID found. See rackspace's docs on how to install an agent and ensure it's running in rackspace's website", vc:self, onDismiss:nil)
             return
         }
-        agentinfoview.title = (server["server"] as! NSDictionary)["name"] as! NSString! as String!
+        agentinfoview.title = (server["server"] as! NSDictionary)["name"] as? String
         self.present(UINavigationController(rootViewController: agentinfoview), animated: true, completion: nil)
     }
     

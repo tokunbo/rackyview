@@ -107,12 +107,12 @@ class AlarmChangelogListViewController: UITableViewController {
         tableView.cellForRow(at: indexPath)?.isSelected = false
         tableView.reloadRows(at: [indexPath], with: UITableViewRowAnimation.fade)
         raxutils.confirmDialog(title: "Changelog Details\n\nCopy this info to clipboard?",
-            message: String(stringInterpolationSegment: changelog), vc: self,
+            message: String(describing: changelog), vc: self,
             cancelAction:{ (action:UIAlertAction!) -> Void in
                 return
             },
             okAction:{ (action:UIAlertAction!) -> Void in
-                UIPasteboard.general.string = String(stringInterpolationSegment: changelog)
+                UIPasteboard.general.string = String(describing: changelog)
             })
     }
     
