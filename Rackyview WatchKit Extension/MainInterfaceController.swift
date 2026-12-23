@@ -33,9 +33,9 @@ class MainInterfaceController:WKInterfaceController, WCSessionDelegate {
                     if response.index(forKey: "error") != nil {
                         self.presentController(withName: "ErrorPanel", context: response)
                     } else {
-                        self.critlabel.setText(String(stringInterpolationSegment: response["critCount"] as! NSNumber)+" CRIT")
-                        self.warnlabel.setText(String(stringInterpolationSegment: response["warnCount"] as! NSNumber)+" WARN")
-                        self.oklabel.setText(String(stringInterpolationSegment: response["okCount"] as! NSNumber)+" OKAY")
+                        self.critlabel.setText("\(response["critCount"] as! NSNumber) CRIT")
+                        self.warnlabel.setText("\(response["warnCount"] as! NSNumber) WARN")
+                        self.oklabel.setText("\(response["okCount"] as! NSNumber) OKAY")
                     }
                 }
             },
