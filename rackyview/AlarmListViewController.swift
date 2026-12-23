@@ -31,9 +31,9 @@ class AlarmListViewController: UITableViewController {
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         self.view.backgroundColor = UIColor.gray
-        self.navigationController!.navigationBar.titleTextAttributes = [NSAttributedStringKey.font: UIFont.systemFont(ofSize: 16), NSAttributedStringKey.foregroundColor: UIColor.white]
+        self.navigationController!.navigationBar.titleTextAttributes = [NSAttributedString.Key.font: UIFont.systemFont(ofSize: 16), NSAttributedString.Key.foregroundColor: UIColor.white]
         self.navigationController!.setNavigationBarHidden(false, animated: true)
-        self.navigationItem.leftBarButtonItem = UIBarButtonItem(title: "←Dismiss", style: UIBarButtonItemStyle.plain, target: self, action: #selector(AlarmListViewController.actionDismiss))
+        self.navigationItem.leftBarButtonItem = UIBarButtonItem(title: "←Dismiss", style: UIBarButtonItem.Style.plain, target: self, action: #selector(AlarmListViewController.actionDismiss))
         self.navigationController!.navigationBar.tintColor = UIColor.white
         self.navigationController!.navigationBar.barTintColor = UIColor.gray
         self.navigationController!.navigationBar.isTranslucent = false
@@ -53,7 +53,7 @@ class AlarmListViewController: UITableViewController {
             previouslySelectedIndexPath = nil
         }
         if displayingFavorites {
-            self.navigationItem.rightBarButtonItem = UIBarButtonItem(title: "stream", style: UIBarButtonItemStyle.plain, target: self, action: #selector(AlarmListViewController.confirmStartStream))
+            self.navigationItem.rightBarButtonItem = UIBarButtonItem(title: "stream", style: UIBarButtonItem.Style.plain, target: self, action: #selector(AlarmListViewController.confirmStartStream))
             self.title = "Favorite Alarms"
         }
     }
@@ -148,7 +148,7 @@ class AlarmListViewController: UITableViewController {
         return [toggleFavorite, showAlarmHistory]
     }
     
-    override func tableView(_ tableView: UITableView, commit editingStyle: UITableViewCellEditingStyle, forRowAt indexPath: IndexPath) {
+    override func tableView(_ tableView: UITableView, commit editingStyle: UITableViewCell.EditingStyle, forRowAt indexPath: IndexPath) {
         return//Apparently this empty function is required for cell buttons to show up.
     }
     

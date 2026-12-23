@@ -16,10 +16,10 @@ class AgentInfoViewController: UIViewController {
     
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
-        self.navigationController?.navigationBar.titleTextAttributes = [NSAttributedStringKey.foregroundColor: UIColor.white]
+        self.navigationController?.navigationBar.titleTextAttributes = [NSAttributedString.Key.foregroundColor: UIColor.white]
         self.navigationController?.setNavigationBarHidden(false, animated: true)
-        self.navigationItem.leftBarButtonItem = UIBarButtonItem(title: "←Back", style: UIBarButtonItemStyle.plain, target: self, action: #selector(AgentInfoViewController.actionDismiss))
-        self.navigationItem.rightBarButtonItem = UIBarButtonItem(title: "↻Refresh", style: UIBarButtonItemStyle.plain, target: self, action: #selector(AgentInfoViewController.refresh))
+        self.navigationItem.leftBarButtonItem = UIBarButtonItem(title: "←Back", style: UIBarButtonItem.Style.plain, target: self, action: #selector(AgentInfoViewController.actionDismiss))
+        self.navigationItem.rightBarButtonItem = UIBarButtonItem(title: "↻Refresh", style: UIBarButtonItem.Style.plain, target: self, action: #selector(AgentInfoViewController.refresh))
         self.navigationItem.leftBarButtonItem?.tintColor = UIColor.white
         self.navigationItem.rightBarButtonItem?.tintColor = UIColor.white
         self.navigationController?.navigationBar.barTintColor = UIColor(red: 0.2, green: 0.3, blue: 0.2, alpha: 1.0)
@@ -177,16 +177,16 @@ class AgentInfoViewController: UIViewController {
             raxutils.reportGenericError(vc: self, message:"Agent said it doesn't support any metrics at all!")
             return
         }
-        let alert = UIAlertController(title: "Available Agent Metrics", message: "Choose one", preferredStyle: UIAlertControllerStyle.actionSheet)
+        let alert = UIAlertController(title: "Available Agent Metrics", message: "Choose one", preferredStyle: UIAlertController.Style.actionSheet)
         for atype in atypes {
-            alert.addAction(UIAlertAction(title: atype as? String, style: UIAlertActionStyle.default, handler: {
+            alert.addAction(UIAlertAction(title: atype as? String, style: UIAlertAction.Style.default, handler: {
                 (action:UIAlertAction) -> Void in
                 OperationQueue.main.addOperation{
                     showAgentMetric(atype as! String)
                 }
             }))
         }
-        alert.addAction(UIAlertAction(title:"CANCEL", style: UIAlertActionStyle.destructive, handler: {
+        alert.addAction(UIAlertAction(title:"CANCEL", style: UIAlertAction.Style.destructive, handler: {
             (action:UIAlertAction) -> Void in
             return
         }))

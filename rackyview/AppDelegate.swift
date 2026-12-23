@@ -28,12 +28,12 @@ class AppDelegate: UIResponder, UIApplicationDelegate, WCSessionDelegate {
         self.navctrl = UINavigationController(rootViewController: loginview)
         navctrl?.navigationBar.tintColor = UIColor.black
         navctrl!.navigationBar.barTintColor = UIColor(red: 0.3, green: 0.1, blue: 0.1, alpha: 1.0)
-        navctrl!.navigationBar.titleTextAttributes = [NSAttributedStringKey.foregroundColor: UIColor.white]
+        navctrl!.navigationBar.titleTextAttributes = [NSAttributedString.Key.foregroundColor: UIColor.white]
         navctrl!.setNavigationBarHidden(false, animated: true)
         self.window!.rootViewController = navctrl
     }
     
-   func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplicationLaunchOptionsKey: Any]?) -> Bool {
+   func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         print("This is the first method called by a starting app on iOS, like how 'int main(int argc, char** argv)' is the first method function called in a C program.")
         self.window = UIWindow(frame: UIScreen.main.bounds)
         self.loginview = UIStoryboard(name:"Main", bundle:nil).instantiateViewController(withIdentifier: "LoginView") as! LoginViewController

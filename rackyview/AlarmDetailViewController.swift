@@ -19,7 +19,7 @@ class AlarmDetailViewController: UIViewController {
         self.title = alarm["alarm_label"] as! NSString as String
         notificationPlanLabel = self.view.viewWithTag(1) as! UILabel
         alarmCriteriaTextView = self.view.viewWithTag(2) as! UITextView
-        self.navigationItem.rightBarButtonItem = UIBarButtonItem(title: "details", style: UIBarButtonItemStyle.plain, target: self, action: #selector(AlarmDetailViewController.details))
+        self.navigationItem.rightBarButtonItem = UIBarButtonItem(title: "details", style: UIBarButtonItem.Style.plain, target: self, action: #selector(AlarmDetailViewController.details))
         raxutils.setUIBusy(v: self.parent?.view, isBusy: true)
         self.view.addGestureRecognizer( UITapGestureRecognizer(target: self, action: #selector(AlarmDetailViewController.dismissKeyboard)))
         NotificationCenter.default.addObserver(self, selector: #selector(AlarmDetailViewController.keyboardAppearanceEvent), name: NSNotification.Name.UIKeyboardDidShow, object: nil)
