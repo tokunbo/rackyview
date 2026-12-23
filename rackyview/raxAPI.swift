@@ -93,7 +93,7 @@ class raxAPI {
                 return String(describing: err)
             }
         }
-        setcookie = (resp as? HTTPURLResponse)?.allHeaderFields["Set-Cookie"] as? String!
+        setcookie = (resp as? HTTPURLResponse)?.allHeaderFields["Set-Cookie"] as? String
         if setcookie == nil {
             return "Not Set-Cookie in responseHeaders"
         }
@@ -154,8 +154,8 @@ class raxAPI {
         let jsonData = try? JSONSerialization.jsonObject(with: nsdata as Data) as! [String: AnyObject]
         if jsonData != nil {
             for user in (jsonData!["users"] as! NSArray) {
-                if (user as! NSDictionary)["username"] as! NSString! as String == username {
-                    userid = (user as! NSDictionary)["id"] as! NSString! as String
+                if (user as! NSDictionary)["username"] as? NSString as String == username {
+                    userid = (user as! NSDictionary)["id"] as? NSString as String
                     break
                 }
             }
@@ -178,7 +178,7 @@ class raxAPI {
         }
         let jsonData = try? JSONSerialization.jsonObject(with: nsdata as Data) as! [String: AnyObject]
         if jsonData != nil {
-            apikey = (jsonData!["RAX-KSKEY:apiKeyCredentials"] as! NSDictionary)["apiKey"] as! NSString! as String
+            apikey = (jsonData!["RAX-KSKEY:apiKeyCredentials"] as! NSDictionary)["apiKey"] as? NSString as String
         }
         return apikey
     }
@@ -203,7 +203,7 @@ class raxAPI {
             results["error"] = "Userdata hasn't been saved in host iOS app"
             return results
         }
-        let username = (((NSKeyedUnarchiver.unarchiveObject(with: userdata! as Data) as! NSMutableDictionary!).object(forKey: "access")! as AnyObject).object(forKey: "user")! as AnyObject).object(forKey: "name")! as! String
+        let username = (((NSKeyedUnarchiver.unarchiveObject(with: userdata! as Data) as! NSMutableDictionary).object(forKey: "access")! as AnyObject).object(forKey: "user")! as AnyObject).object(forKey: "name")! as! String
         let password:String! = raxutils.getPasswordFromKeychain()
         if password == nil {
             results["error"] = "Password wasn't saved in host iOS app."

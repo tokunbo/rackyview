@@ -24,7 +24,7 @@ class TicketListViewController: UITableViewController {
                 return
             }
             //let responsedata:NSDictionary! = try? JSONSerialization.jsonObject(with: nsdata as Data) as! NSDictionary
-            let responsedata:NSDictionary! = (try? JSONSerialization.jsonObject(with: nsdata as Data, options: JSONSerialization.ReadingOptions.mutableContainers)) as! NSDictionary!
+            let responsedata:NSDictionary! = (try? JSONSerialization.jsonObject(with: nsdata as Data, options: JSONSerialization.ReadingOptions.mutableContainers)) as? NSDictionary
 
             if(responsedata == nil || responsedata["tickets"] == nil) {
                 raxutils.alert(title: "Some kind of error",
@@ -77,7 +77,7 @@ class TicketListViewController: UITableViewController {
         self.refreshControl = UIRefreshControl()
         self.refreshControl?.backgroundColor = UIColor.black
         self.refreshControl?.tintColor = UIColor.white
-        self.refreshControl?.addTarget(self, action: #selector(TicketListViewController.refresh), for: UIControlEvents.valueChanged)
+        self.refreshControl?.addTarget(self, action: #selector(TicketListViewController.refresh), for: UIControl.Event.valueChanged)
     }
 
     override func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
@@ -118,7 +118,7 @@ class TicketListViewController: UITableViewController {
     }
     
      override func tableView(_ tableView: UITableView, didEndDisplaying cell: UITableViewCell, forRowAt indexPath: IndexPath) {
-        let uiimageview:UIImageView! = cell.viewWithTag(99) as! UIImageView!
+        let uiimageview:UIImageView! = cell.viewWithTag(99) as? UIImageView
         if uiimageview != nil {
             uiimageview.removeFromSuperview()
         }

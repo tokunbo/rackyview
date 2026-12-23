@@ -68,11 +68,11 @@ class raxutils {
         if(v.isKind(of: UITextView.self)) {
             tempView.frame.origin = v.superview!.convert(v.frame.origin, to:v.superview!)
             v.superview?.addSubview(tempView)
-            v.superview?.bringSubview(toFront: tempView)
+            v.superview?.bringSubviewToFront( tempView)
         } else {
             tempView.center = CGPoint(x: v.bounds.size.width / 2,  y: v.bounds.size.height / 2)
             v.addSubview(tempView)
-            v.bringSubview(toFront: tempView)
+            v.bringSubviewToFront( tempView)
         }
         UIView.animate(withDuration: myDuration, delay: myDelay, options: [.curveEaseIn, .curveEaseOut, .allowUserInteraction],
            animations:{
@@ -283,7 +283,7 @@ class raxutils {
         let checkedTickets = NSMutableArray()
         for t in tickets {
             currentTicket = (t as! NSDictionary).mutableCopy() as! NSMutableDictionary
-            cachedTicket = openTickets[currentTicket["ticket-id"] as! String] as! NSMutableDictionary!
+            cachedTicket = openTickets[currentTicket["ticket-id"] as! String] as? NSMutableDictionary
             if cachedTicket == nil {
                 currentTicket["hasUnreadComments"] = true
             } else {
@@ -369,7 +369,7 @@ class raxutils {
         }
         let res:NSArray! = try! mocontext.fetch(NSFetchRequest(entityName: "AppData")) as NSArray
         if res.count > 0 {
-            return((res[0] as! NSManagedObject).value(forKey: "userdataNSDATA") as! NSData!)
+            return((res[0] as! NSManagedObject).value(forKey: "userdataNSDATA") as? NSData)
         }
         return nil
     }
