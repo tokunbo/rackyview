@@ -69,7 +69,7 @@ class AlarmDetailViewController: UIViewController {
                 responsedata += "\nCheck Label: "
                 responsedata += check["label"] as! NSString as String
                 responsedata += "\nAlarm Label: "
-                responsedata += self.title as NSString! as String!
+                responsedata += self.title ?? ""
                 responsedata += "\n---------------------------------\n"
                 responsedata += "\n\nEntity Details___________________\n\n"
                 responsedata += raxutils.dictionaryToJSONstring(dictionary: entity)
@@ -98,12 +98,12 @@ class AlarmDetailViewController: UIViewController {
             var postdata:String!
             if(self.testalarmpostdata != nil) {
                 self.testalarmpostdata["criteria"] = self.alarm["criteria"] as! String
-                nsdata = try? JSONSerialization.data(withJSONObject: self.testalarmpostdata, options: JSONSerialization.WritingOptions()) as NSData!
+                nsdata = try? JSONSerialization.data(withJSONObject: self.testalarmpostdata, options: JSONSerialization.WritingOptions()) as NSData?
                 if nsdata == nil {
                     raxutils.reportGenericError(vc: self)
                     return
                 }
-                postdata = (NSString(data: nsdata as Data, encoding: String.Encoding.utf8.rawValue) as String!)
+                postdata = (NSString(data: nsdata as Data, encoding: String.Encoding.utf8.rawValue) as String?)
                 if postdata == nil {
                     raxutils.reportGenericError(vc: self)
                     return
@@ -121,14 +121,14 @@ class AlarmDetailViewController: UIViewController {
                     raxutils.reportGenericError(vc: self)
                     return
                 }
-                let tmpresponse = NSString(data: nsdata as Data, encoding: String.Encoding.utf8.rawValue) as String!
+                let tmpresponse = NSString(data: nsdata as Data, encoding: String.Encoding.utf8.rawValue) as String?
                 if(tmpresponse?.hasPrefix("ERROR:"))! {
                     raxutils.alert(title: "Problem", message: tmpresponse!, vc: self, onDismiss: nil)
                     raxutils.setUIBusy(v: nil, isBusy: false)
                     return
                 }
             } else {
-                let check = raxAPI.getCheck(entityid: self.alarm["entity_id"] as! String, checkid: self.alarm["check_id"] as! NSString as String) as NSDictionary!
+                let check = raxAPI.getCheck(entityid: self.alarm["entity_id"] as! String, checkid: self.alarm["check_id"] as! NSString as String) as NSDictionary?
                 if check == nil {
                     raxutils.reportGenericError(vc: self)
                     return
@@ -139,7 +139,7 @@ class AlarmDetailViewController: UIViewController {
                     raxutils.reportGenericError(vc: self)
                     return
                 }
-                var tmpresponse = NSString(data: nsdata as Data, encoding: String.Encoding.utf8.rawValue) as String!
+                var tmpresponse = NSString(data: nsdata as Data, encoding: String.Encoding.utf8.rawValue) as String?
                 if(tmpresponse?.hasPrefix("ERROR:"))! {
                     raxutils.alert(title: "Problem", message: tmpresponse!, vc: self, onDismiss: nil)
                     raxutils.setUIBusy(v: nil, isBusy: false)
@@ -154,18 +154,18 @@ class AlarmDetailViewController: UIViewController {
                 
                 self.testalarmpostdata["criteria"] = self.alarm["criteria"] as! String
                 self.testalarmpostdata["check_data"] = checkdata
-                nsdata = try? JSONSerialization.data(withJSONObject: self.testalarmpostdata, options: JSONSerialization.WritingOptions()) as NSData!
+                nsdata = try? JSONSerialization.data(withJSONObject: self.testalarmpostdata, options: JSONSerialization.WritingOptions()) as NSData?
                 if nsdata == nil {
                     raxutils.reportGenericError(vc: self)
                     return
                 }
-                postdata = NSString(data: nsdata as Data, encoding: String.Encoding.utf8.rawValue) as String!
+                postdata = NSString(data: nsdata as Data, encoding: String.Encoding.utf8.rawValue) as String?
                 nsdata = raxAPI.test_check_or_alarm(entityid: self.alarm["entity_id"] as! String, postdata: postdata, targetType: "alarm")
                 if nsdata == nil {
                     raxutils.reportGenericError(vc: self)
                     return
                 }
-                tmpresponse = NSString(data: nsdata as Data, encoding: String.Encoding.utf8.rawValue) as String!
+                tmpresponse = NSString(data: nsdata as Data, encoding: String.Encoding.utf8.rawValue) as String?
                 if(tmpresponse?.hasPrefix("ERROR:"))! {
                     raxutils.alert(title: "Problem", message: tmpresponse!, vc: self, onDismiss: nil)
                     raxutils.setUIBusy(v: nil, isBusy: false)

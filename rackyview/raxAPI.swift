@@ -56,8 +56,8 @@ class raxAPI {
         
         URLSession(configuration: URLSessionConfiguration.default)
         .dataTask(with: request as URLRequest, completionHandler: { (async_nsdata, async_response, async_error) -> Void in
-            nsdata = async_nsdata as NSData!
-            nserror = async_error as NSError!
+            nsdata = async_nsdata as NSData?
+            nserror = async_error as NSError?
             response = async_response
             semaphore.signal()
         }).resume()
@@ -154,8 +154,8 @@ class raxAPI {
         let jsonData = try? JSONSerialization.jsonObject(with: nsdata as Data) as! [String: AnyObject]
         if jsonData != nil {
             for user in (jsonData!["users"] as! NSArray) {
-                if (user as! NSDictionary)["username"] as? NSString as String == username {
-                    userid = (user as! NSDictionary)["id"] as? NSString as String
+                if (user as! NSDictionary)["username"] as? String == username {
+                    userid = (user as! NSDictionary)["id"] as? String
                     break
                 }
             }
@@ -178,7 +178,7 @@ class raxAPI {
         }
         let jsonData = try? JSONSerialization.jsonObject(with: nsdata as Data) as! [String: AnyObject]
         if jsonData != nil {
-            apikey = (jsonData!["RAX-KSKEY:apiKeyCredentials"] as! NSDictionary)["apiKey"] as? NSString as String
+            apikey = (jsonData!["RAX-KSKEY:apiKeyCredentials"] as! NSDictionary)["apiKey"] as? String
         }
         return apikey
     }

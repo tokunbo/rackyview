@@ -34,12 +34,12 @@ class TicketsTabBarController: UITabBarController {
         //This is the most complex object in this app. A TabView controller with 3 sub UIViewcontrollers in it, must all be ready immediately.
         //While it's okay to expect this viewcontroller to be ready, Apple never assured me the sub-viewcontrollers in the tabs would be read
         //before they were actually called upon to be drawn on screen.... so ....meh, do it here instead.
-        (self.viewControllers?[0] as UIViewController!).title = "Racky Tickets"
+        self.viewControllers?[0].title = "Racky Tickets"
         (self.viewControllers?[1] as! TicketListViewController).title = "Open Tickets"
         (self.viewControllers?[1] as! TicketListViewController).t_status = "NOT_CLOSED"
         (self.viewControllers?[2] as! TicketListViewController).title = "Closed Tickets"
         (self.viewControllers?[2] as! TicketListViewController).t_status = "CLOSED"
-        for tbItem in self.tabBar.items as [UITabBarItem]! {
+        for tbItem in self.tabBar.items ?? [] {
             tbItem.setTitleTextAttributes([NSAttributedString.Key.font:UIFont(name: "Avenir Next", size: 15)!], for: UIControl.State.normal)
         }
         self.tabBar.isHidden = false

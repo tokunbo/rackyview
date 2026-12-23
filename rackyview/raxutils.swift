@@ -213,7 +213,7 @@ class raxutils {
         var data:NSData!
         data = try? JSONSerialization.data(withJSONObject: dictionary, options: JSONSerialization.WritingOptions()) as NSData
         if data != nil {
-            result = NSString(data: data as Data, encoding: String.Encoding.utf8.rawValue) as String!
+            result = NSString(data: data as Data, encoding: String.Encoding.utf8.rawValue) as String?
         }
         return result
     }
@@ -489,7 +489,7 @@ class raxutils {
         if(nsdata == nil) {
             return nil
         }
-        return NSString(data: nsdata as Data, encoding: String.Encoding.utf8.rawValue) as String!
+        return NSString(data: nsdata as Data, encoding: String.Encoding.utf8.rawValue) as String?
     }
     
     class func deleteDataInKeychain() -> OSStatus {
@@ -513,7 +513,7 @@ class raxutils {
             }
             var actindview = UIActivityIndicatorView()
             v.endEditing(true)
-            actindview = UIActivityIndicatorView(activityIndicatorStyle: UIActivityIndicatorView.Style.whiteLarge)
+            actindview = UIActivityIndicatorView(style: UIActivityIndicatorView.Style.large)
             actindview.tag = 777
             actindview.hidesWhenStopped = true
             actindview.color = UIColor.white
