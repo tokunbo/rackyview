@@ -1,0 +1,27 @@
+name: iOS Build Check
+
+on:
+  push:
+    branches:
+      - ios-modernize
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Select Xcode
+        run: |
+          xcodebuild -version
+          xcodebuild -list -project Rackyview.xcodeproj
+
+      - name: Build Rackyview (iOS Simulator)
+        run: |
+          xcodebuild -project Rackyview.xcodeproj \
+            -target Rackyview \
+            -sdk iphonesimulator \
+            -configuration Debug \
+            CODE_SIGNING_ALLOWED=NO \
+            build
